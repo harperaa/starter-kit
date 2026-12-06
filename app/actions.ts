@@ -1,5 +1,6 @@
 "use server";
 
+import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { addEntry } from "./lib/guestbook";
 
@@ -17,6 +18,17 @@ export async function signGuestbook(
   _prevState: GuestbookFormState,
   formData: FormData,
 ): Promise<GuestbookFormState> {
+  // Server Actions are reachable by direct POST, so check the session here
+  // too rather than relying on the page being private.
+  const { isAuthenticated } = await auth();
+  if (!isAuthenticated) {
+    return {
+      error: "Please log in to sign the guestbook.",
+      name: "",
+      message: "",
+    };
+  }
+
   const rawName = formData.get("name");
   const rawMessage = formData.get("message");
   const name = typeof rawName === "string" ? rawName.trim() : "";
@@ -44,6 +56,6 @@ export async function signGuestbook(
     return fail("Something went wrong saving your entry. Please try again.");
   }
 
-  revalidatePath("/");
+  revalidatePath("/guestbook");
   return { error: null, name: "", message: "" };
 }
