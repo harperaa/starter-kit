@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { signGuestbook, type GuestbookFormState } from "./actions";
+import { signGuestbook, type GuestbookFormState } from "../actions";
 
 const initialState: GuestbookFormState = { error: null, name: "", message: "" };
 
