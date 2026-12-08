@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PaymentsKeyLogger from "@/components/PaymentsKeyLogger";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
           (anyone can read it; log in to leave a message).
         </p>
       </header>
+      <PaymentsKeyLogger />
     </main>
   );
 }
