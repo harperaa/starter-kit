@@ -6,6 +6,7 @@ import {
   SignUpButton,
   UserButton,
 } from "@clerk/nextjs";
+import ConvexClientProvider from "@/components/ConvexClientProvider";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -67,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Show>
             </Suspense>
           </nav>
-          {children}
+          <ConvexClientProvider>{children}</ConvexClientProvider>
         </ClerkProvider>
       </body>
     </html>

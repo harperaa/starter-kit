@@ -1,12 +1,9 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-// Routes that require a signed-in user.
-const isPrivateRoute = createRouteMatcher(["/guestbook(.*)"]);
-
-export default clerkMiddleware(async (auth, request) => {
-  // Visitors without a valid session are redirected to the sign-in page.
-  if (isPrivateRoute(request)) await auth.protect();
-});
+// No route is private at this layer: anyone may read the guestbook (see
+// RULES.md). Posting and deleting are restricted inside the Convex functions
+// in convex/guestbook.ts.
+export default clerkMiddleware();
 
 export const config = {
   matcher: [

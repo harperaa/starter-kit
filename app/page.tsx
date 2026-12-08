@@ -18,7 +18,7 @@ export default function Home() {
           >
             Sign the guestbook
           </Link>{" "}
-          (members only, so log in first).
+          (anyone can read it; log in to leave a message).
         </p>
       </header>
     </main>
