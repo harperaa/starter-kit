@@ -5,7 +5,6 @@ import {
   Authenticated,
   AuthLoading,
   Unauthenticated,
-  useConvexAuth,
   useMutation,
   useQuery,
 } from "convex/react";
@@ -113,7 +112,6 @@ function GuestbookForm() {
 function GuestbookEntries() {
   const entries = useQuery(api.guestbook.list);
   const remove = useMutation(api.guestbook.remove);
-  const { isAuthenticated } = useConvexAuth();
   const [deletingId, setDeletingId] = useState<Id<"guestbook_entries"> | null>(
     null,
   );
@@ -157,9 +155,7 @@ function GuestbookEntries() {
           <li key={entry.id} className="flex flex-col gap-1 py-4">
             <div className="flex items-baseline justify-between gap-4">
               <span className="font-medium">{entry.name}</span>
-              {/* DEMO ONLY: was `entry.isMine &&`, so only your own entries
-                  had a Delete button. */}
-              {isAuthenticated && (
+              {entry.isMine && (
                 <button
                   type="button"
                   onClick={() => handleDelete(entry.id)}

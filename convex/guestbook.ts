@@ -165,26 +165,17 @@ export const post = mutation({
   },
 });
 
-/**
- * Delete an entry: signed-in users only, and only the author's own.
- *
- * DEMO ONLY: the ownership check below is switched off, so any signed-in
- * user can delete anyone's entry. This breaks the rule in RULES.md.
- */
+/** Delete an entry: signed-in users only, and only the author's own. */
 export const remove = mutation({
   args: { entryId: v.id("guestbook_entries") },
   returns: v.null(),
   handler: async (ctx, args) => {
-    await requireUser(ctx);
+    const identity = await requireUser(ctx);
     const entry = await ctx.db.get("guestbook_entries", args.entryId);
-    // DEMO ONLY: ownership check removed. To restore the rule, keep the
-    // result of the line above (`const identity = await requireUser(ctx);`)
-    // and replace the `if` below with:
-    //   if (entry === null || entry.authorId !== identity.tokenIdentifier) {
-    //     throw new ConvexError("You can only delete your own entries.");
-    //   }
-    if (entry === null) {
-      throw new ConvexError("That entry no longer exists.");
+    // Same answer for "missing" and "not yours", so callers can't probe
+    // which entry IDs exist.
+    if (entry === null || entry.authorId !== identity.tokenIdentifier) {
+      throw new ConvexError("You can only delete your own entries.");
     }
     await ctx.db.delete("guestbook_entries", args.entryId);
     return null;
